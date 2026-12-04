@@ -1,11 +1,9 @@
 # --- chezmoi 管理・ビルド用ファイル ---
 # これらはホームディレクトリには展開せず、ソースディレクトリ内でのみ使用する
+# ドットで始まるもの（.gitignore・.claude/ など）は chezmoi が自動で無視するので書かない
 README.md
-TODO.md
 package.json
 pnpm-lock.yaml
-.secretlintrc.json
-.gitignore
 node_modules/
 nix/
 lefthook.yml
