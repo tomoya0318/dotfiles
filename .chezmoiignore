@@ -26,14 +26,26 @@ docs/
 tmp/
 
 # --- 環境ごとの展開制御 ---
-# Mac (darwin) 以外では、Mac特有の設定ファイルを展開しない
+# Mac (darwin) 以外（研究サーバ）では、zsh まわりだけを展開する許可リストにする。
+# まず全部を除外し、`!` で戻したものだけを展開する（`!` の行が優先される）。
+# ディレクトリを除外すると中身も見られなくなるので、親ディレクトリも `!` で戻してから、その中を絞る。
+# Claude/Codex の設定や共通のスクリプト（skills・tools・herdr）もサーバには入れない。
+# git の設定は 1Password の署名 (op-ssh-sign) 前提なので入れない。
+# 手順は docs/research-server.md。
 {{ if ne .chezmoi.os "darwin" }}
-.config/karabiner/
-Library/
-raycast_scripts/
-.zshrc
-.zshenv
-.config/git/
+*
+.chezmoiscripts/**
+!.zshrc
+!.zshenv
+!.config
+.config/*
+!.config/starship.toml
+!.config/mise
+!.local
+.local/*
+!.local/share
+.local/share/*
+!.local/share/zsh-plugins
 {{ end }}
 
 # --- Mac特有の不要ファイルを全体で除外 ---

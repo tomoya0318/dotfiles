@@ -3,11 +3,13 @@ if [ -x /opt/homebrew/bin/brew ]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-# --- 環境変数 ---
-export PNPM_HOME="$HOME/Library/pnpm"
-
-# --- PATH ---
-export PATH="$HOME/.local/bin:$PNPM_HOME/bin:$PATH"
+# --- 環境変数・PATH ---
+# .zshrc は Mac と研究サーバ (Linux) で共通。Mac だけのものは OSTYPE で分ける。
+if [[ $OSTYPE == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+  export PATH="$PNPM_HOME/bin:$PATH"
+fi
+export PATH="$HOME/.local/bin:$PATH"
 
 # --- 履歴 ---
 HISTSIZE="1000000"
@@ -27,25 +29,27 @@ autoload -U compinit && compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
 
-# --- zsh プラグイン (brew install zsh-autosuggestions zsh-syntax-highlighting) ---
-BREW_PREFIX="$(brew --prefix 2>/dev/null)"
-if [ -f "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
-  source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+# --- zsh プラグイン ---
+# Mac もサーバも chezmoi が .chezmoiexternal.toml で ~/.local/share/zsh-plugins に展開する。
+ZSH_PLUGINS_DIR="$HOME/.local/share/zsh-plugins"
+if [ -f "$ZSH_PLUGINS_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
+  source "$ZSH_PLUGINS_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh"
   ZSH_AUTOSUGGEST_STRATEGY=(history)
 fi
-if [ -f "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
-  source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+if [ -f "$ZSH_PLUGINS_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
+  source "$ZSH_PLUGINS_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
 
 # --- ツール起動 ---
+# mise を先に有効にする。研究サーバでは starship・fzf を mise で入れるので、mise が PATH を通してから初期化する。
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh)"
+fi
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
 if command -v fzf >/dev/null 2>&1; then
   eval "$(fzf --zsh)"
-fi
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
 fi
 
 # --- OrbStack ---

@@ -1,0 +1,15 @@
+# chezmoi apply のときに GitHub から取ってきて展開する外部ファイル。
+# zsh のプラグインはスクリプトだけなので、brew や apt ではなくここで入れ、Mac と研究サーバで同じ場所・同じ版にそろえる。
+# 版を上げるときは URL のタグを書き換えて chezmoi apply する。
+
+[".local/share/zsh-plugins/zsh-autosuggestions"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-autosuggestions/archive/refs/tags/v0.7.1.tar.gz"
+    exact = true
+    stripComponents = 1
+
+[".local/share/zsh-plugins/zsh-syntax-highlighting"]
+    type = "archive"
+    url = "https://github.com/zsh-users/zsh-syntax-highlighting/archive/refs/tags/0.8.0.tar.gz"
+    exact = true
+    stripComponents = 1

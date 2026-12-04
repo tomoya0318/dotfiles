@@ -2,6 +2,12 @@
 
 研究サーバ (Linux/CentOS) 環境を Nix + Home Manager で宣言的に管理する flake。
 
+> **2026-12: 研究サーバではもう使っていない。** brain-2 は Ubuntu に移り、Nix を撤去した。
+> サーバの zsh 環境は apt の zsh・mise・chezmoi で作る（[docs/research-server.md](../docs/research-server.md)）。
+> chezmoi から home-manager を呼ぶスクリプト（`.chezmoiscripts/linux/`）は削除済み。
+> このディレクトリは、brain-1 から Nix を撤去するときに `teardown-server.sh` を使うので、それまで残す。
+> 下の「研究サーバ セットアップ」以降は、その当時の記録。
+
 > **Mac は Nix を使わない。** ローカル Mac の CLI/GUI は Homebrew (`Brewfile`) と
 > mise (`~/.config/mise/config.toml`) で管理する。Nix はカーネル/glibc が古い
 > 研究サーバでモダンなツールチェインを入れるためだけに使う。Mac とサーバを

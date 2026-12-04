@@ -26,10 +26,6 @@ brew "wireguard-tools"
 brew "poppler"
 brew "herdr"
 
-# --- zsh プラグイン ---
-brew "zsh-autosuggestions"
-brew "zsh-syntax-highlighting"
-
 # --- Cask: ターミナル ---
 cask "ghostty"
 

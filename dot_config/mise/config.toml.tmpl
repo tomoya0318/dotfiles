@@ -5,4 +5,11 @@ node = "24"
 
 [settings]
 experimental = true
+{{ else if eq .chezmoi.os "linux" -}}
+# 研究サーバ: zsh で使う道具（Mac では brew で入れているもの）。
+# zsh 本体は apt、zsh のプラグインは .chezmoiexternal.toml で入れる。
+[tools]
+chezmoi = "latest"
+fzf = "latest"
+starship = "latest"
 {{ end -}}
