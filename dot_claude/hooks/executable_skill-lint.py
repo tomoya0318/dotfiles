@@ -5,6 +5,8 @@
 または skill 配下のファイル。省略時は chezmoi の skills root を見る。
 """
 
+from __future__ import annotations
+
 import os
 import re
 import subprocess

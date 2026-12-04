@@ -10,7 +10,7 @@
 | zsh 本体 | `apt install zsh` | 要る |
 | ログインシェルの切り替え | `chsh -s /usr/bin/zsh` | 要らない |
 | zsh-autosuggestions・zsh-syntax-highlighting | chezmoi の external（`.chezmoiexternal.toml`） | 要らない |
-| starship・fzf・chezmoi | mise（`dot_config/mise/config.toml.tmpl` の Linux の節） | 要らない |
+| starship・fzf・chezmoi | mise（`dot_config/mise/config.toml.tmpl` の Mac と共通の節） | 要らない |
 | `.zshrc`・`.zshenv`・`starship.toml` | chezmoi（Mac と同じファイル） | 要らない |
 
 - Linuxbrew は使わない。研究サーバの方針（各自の道具は mise でホームに入れる）に合わせる

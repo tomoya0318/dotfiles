@@ -8,3 +8,6 @@
 # claude の bash スナップショット等の子シェルにも継承させるため .zshrc でなくここに置く。
 export LANG=en_US.UTF-8
 unset LC_ALL
+
+# 非対話シェルからも mise の道具を使えるようにする
+export PATH="$HOME/.local/share/mise/shims:$PATH"

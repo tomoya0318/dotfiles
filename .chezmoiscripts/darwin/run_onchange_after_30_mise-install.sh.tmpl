@@ -1,0 +1,6 @@
+#!/bin/bash
+# config: {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
+set -euo pipefail
+
+mise=$(command -v mise || echo /opt/homebrew/bin/mise)
+if [ -x "$mise" ]; then "$mise" install; fi
