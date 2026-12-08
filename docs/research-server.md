@@ -39,7 +39,6 @@ mise install
 chsh -s /usr/bin/zsh
 ```
 
-- `chezmoi init` で ntfy の topic を聞かれる。サーバで使わなければ空で Enter
 - Ghostty から ssh するなら、Mac 側で `infocmp -x | ssh <host> -- tic -x -` を一度実行して terminfo を送る
 
 ## 更新
