@@ -24,6 +24,8 @@
 sudo apt install zsh
 
 # 2. chezmoi を入れて dotfiles を取る（mise は apt で入っている前提）
+#    まだ bash で、.bashrc に mise の初期化がないので、この画面だけ mise を有効にして PATH を通す
+eval "$(mise activate bash)"
 mise use -g chezmoi
 chezmoi init https://github.com/tomoya0318/dotfiles.git   # ssh の agent がなくても取れるよう https で
 
