@@ -1,0 +1,27 @@
+#!/bin/bash
+# T3 が作る Antigravity の GEMINI_HOME の構成か、その config の symlink の状態が変わったら再実行:
+# state: {{ output "sh" "-c" `for h in "$HOME"/.t3/userdata/providers/antigravity/*/; do [ -d "$h" ] && printf "%s|%s\n" "$h" "$(readlink "${h}config" 2>/dev/null)"; done; true` | sha256sum }}
+#
+# T3 は Antigravity を GEMINI_HOME=~/.t3/userdata/providers/antigravity/<hash> で起動するため、
+# ~/.gemini/config（全体の指示・skills・MCP）が読まれない。<hash>/config を ~/.gemini/config に向ける。
+# <hash> は T3 側で Antigravity を設定し直すと変わりうるので、存在するものすべてに張る。
+set -euo pipefail
+
+target="$HOME/.gemini/config"
+
+for home in "$HOME"/.t3/userdata/providers/antigravity/*/; do
+  [ -d "$home" ] || continue
+  link="${home}config"
+
+  if [ -L "$link" ]; then
+    if [ "$(readlink "$link")" != "$target" ]; then
+      rm "$link"
+      ln -s "$target" "$link"
+    fi
+  elif [ -e "$link" ]; then
+    echo "T3 antigravity config already exists and is not a symlink: $link" >&2
+    exit 1
+  else
+    ln -s "$target" "$link"
+  fi
+done
