@@ -45,7 +45,6 @@
       "Read(**/*_key)",
       "Read(**/*-key)",
       "Read(**/*apikey*)",
-      "Read(**/*token*)",
       "Bash(rm -rf /)",
       "Bash(rm -rf ~)",
       "Read(.env)",
