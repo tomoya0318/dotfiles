@@ -18,6 +18,10 @@ brew "wireguard-tools"
 # --- Cask: ターミナル ---
 cask "ghostty"
 
+# --- Cask: AI エージェント ---
+# agy の自動更新は無効になり、brew upgrade で更新する
+cask "antigravity-cli"
+
 # --- Cask: エディタ ---
 cask "visual-studio-code"
 
@@ -32,6 +36,7 @@ cask "1password-cli"
 
 # --- Cask: Mac 拡張 ---
 cask "karabiner-elements"
+cask "codexbar"
 
 # --- Cask: 文書/組版 ---
 cask "mactex"
