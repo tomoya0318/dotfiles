@@ -65,3 +65,7 @@ tmp/
 .codex/herdr-agent-state.sh
 .codex/hooks/herdr-agent-state.sh
 .copilot/hooks/herdr-agent-state.sh
+
+# T3 の Antigravity (Gemini 4 Neon) で動作が不安定なため、~/.gemini/config への接続を一時的に止めている。
+# 戻すときはこの行を消して apply する。
+.chezmoiscripts/*link-t3-antigravity-config*
