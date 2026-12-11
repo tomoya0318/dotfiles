@@ -31,6 +31,9 @@ cask "obsidian"
 # --- Cask: 仮想化/コンテナ ---
 cask "orbstack"
 
+# --- Cask: ネットワーク ---
+cask "tailscale-app"
+
 # --- Cask: パスワード管理 ---
 cask "1password-cli"
 
