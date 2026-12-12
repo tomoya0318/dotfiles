@@ -57,7 +57,7 @@
 {{-   $permissions = get $cfg "permissions" -}}
 {{- end -}}
 {{- $workspaceGitOp := dict "description" "Workspace edits with Git metadata and 1Password app and agent IPC" "extends" ":workspace" -}}
-{{- $workspaceFs := dict ":workspace_roots" (dict ".git" "write" ".git/config" "read" ".git/hooks" "read") -}}
+{{- $workspaceFs := dict ":workspace_roots" (dict ".git" "write" ".git/config" "read" ".git/hooks" "read") (printf "%s/dev/llm-wiki/personal-llm-wiki" .chezmoi.homeDir) "write" -}}
 {{- $_ := set $workspaceGitOp "filesystem" $workspaceFs -}}
 {{- $workspaceNetwork := dict "enabled" true "domains" (dict) -}}
 {{- $unixSockets := dict -}}
