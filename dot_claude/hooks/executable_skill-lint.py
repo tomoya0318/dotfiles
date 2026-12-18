@@ -25,6 +25,8 @@ SKILL_MAX_LINES = 250
 REFERENCE_MAX_LINES = 200
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")
+MODEL_ROUTING_LINK = re.compile(r'(?:^|/)model-routing\.md(?:[?#][^\s>]*)?>?(?:\s|$)')
 
 
 def chezmoi_skills_root() -> Path | None:
@@ -101,6 +103,46 @@ def check_skill(d: Path, out: list[str]) -> None:
                     continue
                 if not (md.parent / target).exists():
                     out.append(f"{md}:{i} — リンク先が無い: {target}")
+
+
+def model_roles(root: Path) -> set[str] | None:
+    routing = root / "shared" / "model-routing.md"
+    if not routing.is_file():
+        return None
+
+    roles: set[str] = set()
+    in_role_table = False
+    previous_cells: list[str] = []
+    for line in routing.read_text(encoding="utf-8").splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if (
+            previous_cells
+            and previous_cells[0] == "役割名"
+            and len(previous_cells) == len(cells)
+            and all(re.fullmatch(r":?-+:?", cell) for cell in cells)
+        ):
+            in_role_table = True
+        elif "|" not in line:
+            in_role_table = False
+        elif in_role_table:
+            roles.update(name.strip() for _, name in CODE_SPAN.findall(cells[0]))
+        previous_cells = cells
+    return roles
+
+
+def check_model_roles(d: Path, roles: set[str], out: list[str]) -> None:
+    for md in [d / "SKILL.md", *sorted((d / "references").rglob("*.md"))]:
+        if md.name == "model-routing.md" or not md.is_file():
+            continue
+        for i, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+            if "delegate_task" not in line and not any(
+                MODEL_ROUTING_LINK.search(target.strip().lstrip("<")) for target in LINK.findall(line)
+            ):
+                continue
+            for _, name in CODE_SPAN.findall(line):
+                name = name.strip()
+                if not name.isascii() and not name.startswith("rule:") and name not in roles:
+                    out.append(f"{md}:{i}: model-routing.md に無い役割名 `{name}`")
 
 
 def find_origin(name: str, root: Path) -> Path | None:
@@ -207,6 +249,7 @@ def main(argv: list[str]) -> int:
 
     out: list[str] = []
     for root in roots:
+        roles = model_roles(root)
         for d in sorted(root.iterdir()):
             if not (d / "SKILL.md").is_file():
                 continue
@@ -214,6 +257,8 @@ def main(argv: list[str]) -> int:
             if focus and target not in focus and d not in focus:
                 continue
             check_skill(target, out)
+            if roles is not None:
+                check_model_roles(target, roles, out)
             check_audit(target, root, out)
         check_symlinks(root, out)
         check_home_mirror(root, out)
