@@ -29,6 +29,8 @@ The index is built on first run and cached automatically. If `semble` is not on 
 4. Use `--content docs` for documentation, `--content config` for config files, or `--content all` for everything.
 5. Optionally use `mcp__semble__find_related` with `file_path` and `line` to discover similar code elsewhere.
 6. Use Grep only when you need every occurrence of a literal string across the whole repo (e.g., all callers of a renamed function).
+7. For large Markdown/doc files (~200+ lines), avoid full-file `cat`; locate the relevant section first with `--content docs` or heading search (`rg -n '^#{1,3} '`) and read only that range.
+8. Do not re-read an unchanged file in full within the same session.
 <!-- SEMBLE_END -->
 
 <!-- T3_CODE_FORK_START -->

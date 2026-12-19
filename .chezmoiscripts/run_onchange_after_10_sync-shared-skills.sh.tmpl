@@ -44,15 +44,37 @@ prune_stale_links() {
   done
 }
 
+# Claude Code 側の skillOverrides で無効化している長文スキルは、
+# Codex (~/.agents/skills) と Gemini/Antigravity (~/.gemini/config/skills) にも張らない。
+is_excluded_non_claude_skill() {
+  case "$1" in
+    adr-writing|cognitive-rhythm-writing|sakana-fugu|empirical-prompt-tuning) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+unlink_if_managed() {
+  local target="$1"
+  [ -L "$target" ] || return 0
+  case "$(readlink "$target")" in
+    "$source_root"/*) rm "$target" ;;
+  esac
+}
+
 for skill_source in "$source_root"/*; do
   [ -d "$skill_source" ] || continue
   [ -f "$skill_source/SKILL.md" ] || continue
 
   skill_name="${skill_source##*/}"
 
-  link_skill "$HOME/.agents/skills/$skill_name" "$skill_source"
   link_skill "$HOME/.claude/skills/$skill_name" "$skill_source"
-  link_skill "$HOME/.gemini/config/skills/$skill_name" "$skill_source"
+  if is_excluded_non_claude_skill "$skill_name"; then
+    unlink_if_managed "$HOME/.agents/skills/$skill_name"
+    unlink_if_managed "$HOME/.gemini/config/skills/$skill_name"
+  else
+    link_skill "$HOME/.agents/skills/$skill_name" "$skill_source"
+    link_skill "$HOME/.gemini/config/skills/$skill_name" "$skill_source"
+  fi
 done
 
 prune_stale_links "$HOME/.agents/skills"
