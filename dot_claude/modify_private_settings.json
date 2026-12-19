@@ -67,13 +67,13 @@
       "Edit(**/*secret*)"
     ],
     "ask": [
-      "Bash(rm *)",
       "Bash(git reset --hard *)",
       "Bash(git rebase *)",
-      "Bash(chmod *)",
-      "Bash(wget *)",
-      "Bash(curl *)",
       "Bash(git merge *)"
+    ],
+    "additionalDirectories": [
+      "/tmp",
+      "/private/tmp"
     ],
     "defaultMode": "auto"
   },
@@ -113,11 +113,23 @@
     "frontend-design@claude-plugins-official": true,
     "github@claude-plugins-official": false
   },
+  "enableArtifact": false,
   "skillOverrides": {
     "adr-writing": "off",
     "cognitive-rhythm-writing": "off",
     "sakana-fugu": "off",
-    "empirical-prompt-tuning": "off"
+    "empirical-prompt-tuning": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:import-memory": "off"
   },
   "language": "日本語",
   "model": "opus[1m]",
