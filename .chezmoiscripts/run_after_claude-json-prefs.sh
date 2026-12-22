@@ -3,7 +3,7 @@
 # 履歴が同居しているため chezmoi がファイルごと管理するには向かない。
 # ここでは chezmoi apply のたびに「必要なキーだけ」を冪等に強制する。
 #   autoUpdates            : バックグラウンド自動更新を有効に保つ
-#   mcpServers.semble.alwaysLoad : semble のツールスキーマを常駐させる
+#   mcpServers.semble.alwaysLoad : 外す（ツールスキーマは必要なときだけ読み込む）
 #   mcpServers.chrome-devtools   : chrome-devtools-mcp を pnpm dlx で起動する user スコープの MCP
 set -eu
 f="$HOME/.claude.json"
@@ -13,7 +13,7 @@ tmp="$(mktemp "${TMPDIR:-/tmp}/claude-json.XXXXXX")"
 trap 'rm -f "$tmp"' EXIT
 jq '
   .autoUpdates = true
-  | if (.mcpServers.semble) then .mcpServers.semble.alwaysLoad = true else . end
+  | del(.mcpServers.semble.alwaysLoad)
   | .mcpServers["chrome-devtools"] = {type: "stdio", command: "pnpm", args: ["dlx", "chrome-devtools-mcp@latest"], env: {}}
 ' "$f" > "$tmp"
 if ! cmp -s "$f" "$tmp"; then

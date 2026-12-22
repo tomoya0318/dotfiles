@@ -1,36 +1,10 @@
 <!-- SEMBLE_START -->
-## Semble Code Search
+## コードと文書の探し方
 
-A `semble` MCP server is available with two tools:
-- `mcp__semble__search` — search the codebase with a natural-language or code query.
-- `mcp__semble__find_related` — find code similar to a specific file and line.
-
-Use `mcp__semble__search` to find where something is implemented — instead of using Grep or Glob to discover files. After semble returns the file and line, navigate there directly and read that file. Do not grep for the same content again.
-
-Pass `--content docs` to search documentation and prose, `--content config` for config files, or `--content all` to search code, docs, and config together.
-
-For CLI fallback or sub-agents without MCP access, use:
-
-```bash
-semble search "authentication flow" ./my-project --max-snippet-lines 10
-semble search "deployment guide" ./my-project --content docs
-semble search "database host port" ./my-project --content config
-semble find-related src/auth.py 42 ./my-project
-semble search "save model to disk" ./my-project --top-k 10
-```
-
-The index is built on first run and cached automatically. If `semble` is not on `$PATH`, use `uvx --from "semble[mcp]" semble`.
-
-### Workflow
-
-1. Call `mcp__semble__search` with a query describing what the code does or its name. The tool returns results with 10 lines of context each (function/class signature + first body lines, enough to confirm the location).
-2. Navigate directly to the top result's file and line. Read only the function or class at that location.
-3. Make the edit. Do not re-search or grep for the same content.
-4. Use `--content docs` for documentation, `--content config` for config files, or `--content all` for everything.
-5. Optionally use `mcp__semble__find_related` with `file_path` and `line` to discover similar code elsewhere.
-6. Use Grep only when you need every occurrence of a literal string across the whole repo (e.g., all callers of a renamed function).
-7. For large Markdown/doc files (~200+ lines), avoid full-file `cat`; locate the relevant section first with `--content docs` or heading search (`rg -n '^#{1,3} '`) and read only that range.
-8. Do not re-read an unchanged file in full within the same session.
+- コードの実装箇所を探すときは、まず `semble` の `mcp__semble__search` を使い、返ったファイルと行を直接読む。同じ内容を grep で探し直さない。MCP が使えない環境では `semble search "<query>" <repo>` を使う。
+- 文字列の全出現箇所が要るとき（改名した関数の呼び出し元など）は `rg` を使う。
+- Markdown は semble でなく、索引と `rg` で探す。約 200 行以上の文書は全文を読まず、見出しを探して（`rg -n '^#{1,3} '`）必要な範囲だけ読む。
+- 変更のないファイルを、同じセッションで全文読み直さない。
 <!-- SEMBLE_END -->
 
 <!-- T3_CODE_FORK_START -->
