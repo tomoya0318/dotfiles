@@ -129,7 +129,17 @@
     "anthropic-skills:chrome-browser": "off",
     "anthropic-skills:computer-use": "off",
     "anthropic-skills:pdf": "off",
-    "anthropic-skills:import-memory": "off"
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:skill-creator": "off",
+    "start-implementation": "off",
+    "commit": "off",
+    "start-worktree": "off",
+    "create-pr": "off",
+    "finish-worktree": "off",
+    "setup-impl-workflow": "off",
+    "skill-retro": "off"
   },
   "language": "日本語",
   "model": "opus[1m]",
